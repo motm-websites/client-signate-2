@@ -23,7 +23,7 @@ variables. You can copy the folder as-is into an S3 bucket.
 ├── README.md                   This file (do not upload; see the sync command)
 └── assets/
     ├── css/style.css           All styles (no framework)
-    ├── js/main.js              Progressive enhancement only (menu, reveal, sticky CTA)
+    ├── js/main.js              Progressive enhancement only (header, menu, reveal, exhibition popup)
     ├── fonts/                  Self-hosted Poppins 500/600/700 + Inter variable (woff2, latin)
     │   ├── inter-latin-var.woff2
     │   ├── poppins-latin-500.woff2
@@ -35,23 +35,28 @@ variables. You can copy the folder as-is into an S3 bucket.
         ├── hero-control-room-800.jpg        Hero, tablet
         ├── hero-control-room-mobile.jpg     Hero, mobile portrait crop
         ├── og-signate-dahej-expo-2026.jpg   1200 × 630 social sharing image
-        ├── signate-panel-monitoring.jpg     "Introducing SignaTE" image
-        ├── asset-pump.jpg                   Asset card – Pumps
-        ├── asset-motor.jpg                  Asset card – Motors
-        ├── asset-generator.svg              Asset card – Generators (illustration)
-        ├── asset-transformer.svg            Asset card – Transformers (illustration)
+        ├── signate-panel-monitoring.jpg     "Meet SignaTE" image
+        ├── asset-pump.jpg                   Asset card – Pumps (560 × 700)
+        ├── asset-motor.jpg                  Asset card – Motors (560 × 700)
+        ├── asset-generator.svg              Asset card – Generators (illustration, 560 × 700)
+        ├── asset-transformer.jpg            Asset card – Transformers (560 × 700, CC0 photo)
         ├── engineering-team.jpg             Tata Elxsi section
-        ├── signal-analysis.jpg              Tata Elxsi section (layered accent)
-        └── pump-station.jpg                 Booth CTA background
+        └── pump-station.jpg                 Expo invitation background
 ```
 
-Total size is about 1.2 MB. HTML, CSS and JS together are about 80 KB uncompressed.
+Total size is about 1.2 MB. HTML, CSS and JS together are about 90 KB uncompressed.
 
 ### Image notes
-- I had no photographs of generators or transformers, so those two cards use
-  blueprint-style SVG illustrations in the brand palette. To use photos instead, add
-  720 × 540 JPGs and change the two `src` attributes in the **Assets** section of
-  `index.html`.
+- **Generators:** I could not find a suitable licence-free generator photograph,
+  so this card uses a technical SVG illustration styled to match the photo cards.
+  To swap in a photo, add a 560 × 700 JPG (4:5) and change the `src` in the
+  **Assets Monitored** section of `index.html`.
+- **Transformers:** a cropped copy of "High-voltage transformer 750 kV" from Wikimedia
+  Commons, released under **CC0 1.0** (public domain dedication, no attribution
+  required). Source:
+  https://commons.wikimedia.org/wiki/File:High-voltage_transformer_750_kV_Трансформатор_750_кВ.jpg
+  The file is stored locally; the page does not load it from Wikimedia.
+- **Pumps and Motors:** crops of the existing pump-room photograph from the previous site.
 - The logo is the supplied file, cropped only to remove surrounding whitespace. Its
   background is white, so the page always shows it on a white surface (the header,
   and a white plate in the footer).
@@ -158,7 +163,7 @@ Do not use a staging or CloudFront `*.cloudfront.net` URL as the canonical.
 What is in place:
 
 - **Title:** SignaTE at Dahej Industrial Expo 2026 | AI-Powered Asset Health Monitoring
-- **Meta description:** Meet SignaTE, a Tata Elxsi product, at Dahej Industrial Expo 2026. Explore AI-powered electromechanical asset health monitoring at Hall AA, Booth AA29A.
+- **Meta description:** Meet SignaTE, a Tata Elxsi product, at Dahej Industrial Expo 2026. Discover AI-powered electromechanical asset health monitoring at Hall AA, Booth AA29A.
 - **Meta keywords:** SignaTE, Electromechanical Asset Health Monitoring, AI-Powered Asset
   Monitoring, Predictive Maintenance, Motor/Pump Health Monitoring, Industrial Asset
   Monitoring, Dahej Industrial Expo 2026
@@ -173,8 +178,8 @@ What is in place:
 - **Images:** descriptive `alt` text, explicit `width`/`height` to prevent layout
   shift, lazy loading below the fold, and a responsive hero (`<picture>` with
   mobile, tablet and desktop sources)
-- **Internal anchors:** `#introducing`, `#why-signate`, `#how-it-works`, `#assets`,
-  `#tata-elxsi`, `#visit-us`
+- **Internal anchors:** `#what-is-signate`, `#differentiators`, `#how-it-works`,
+  `#assets-monitored`, `#tata-elxsi`, `#meet-us`, `#expo-info`
 - `robots.txt`, `sitemap.xml`, favicons, `theme-color`
 - **Performance:** two critical fonts and the hero image are preloaded; there are no
   third-party requests
@@ -189,16 +194,37 @@ third parties.
 
 | Where | Link | Type |
 |---|---|---|
-| Header, hero, booth CTA, sticky mobile bar | `mailto:signate@tataelxsi.co.in?subject=Book a Meeting – SignaTE at Dahej Industrial Expo 2026&body=…` | Email link |
-| Booth CTA | `mailto:signate@tataelxsi.co.in?subject=Request a Product Demonstration – SignaTE&body=…` | Email link |
-| Venue card, footer | `mailto:signate@tataelxsi.co.in` | Email link |
+| Header "Book a Meeting", hero "Meet Our Team", invitation "Book a Meeting" | `mailto:signate@tataelxsi.co.in?subject=SignaTE Meeting Request – Dahej Industrial Expo 2026&body=…` | Email link |
+| Invitation "Request a Product Demonstration" | `mailto:signate@tataelxsi.co.in?subject=SignaTE Product Demonstration Request&body=…` | Email link |
+| Floating popup "Book a Meeting" | `mailto:signate@tataelxsi.co.in?subject=Meeting Request – SignaTE at Dahej Industrial Expo 2026&body=…` | Email link |
+| Footer | `mailto:signate@tataelxsi.co.in` | Email link |
 | Tata Elxsi section, footer | `https://www.signate.io/` (opens in a new tab) | Website link |
 | JSON-LD only (not loaded) | `https://www.tataelxsi.com/` | Structured-data reference |
 
-The email links open the visitor's own mail app with a pre-filled subject and a
-template asking for Name, Company, Designation, Contact Number, Preferred Meeting
-Date and Area of Interest. **The website does not collect, process or store any
-visitor information.** There are no forms.
+The email links open the visitor's own mail app with a pre-filled subject and an
+editable template asking for Name, Company, Designation, Contact Number, Preferred
+Meeting Date and Area of Interest. **The website does not collect, process or store
+any visitor information.** There are no forms, inputs or dropdowns.
+
+---
+
+## 6a. Floating exhibition popup
+
+A circular orange calendar button sits fixed in the bottom-right corner, above the
+device safe area on phones. Clicking it opens a compact "Upcoming Exhibition" card
+with the dates, booth, venue and a **Book a Meeting** email link.
+
+| Behaviour | How it works |
+|---|---|
+| Toggle | The button opens and closes the card; its icon changes to ✕ while open |
+| Close | ✕ button, a click outside the card, or the **Escape** key |
+| Auto-invitation | On screens 768 px and wider, the card opens by itself **once per browser session**, only after a 7-second delay **and** once the visitor has scrolled past the hero. It never covers the hero. On phones it never opens by itself; the button pulses instead. |
+| Remembering dismissal | `sessionStorage` key `signate-expo-popup-dismissed`. It is set when the card is closed, auto-shown or its email link is used, and is cleared when the browser tab closes. Nothing is sent anywhere. |
+| Accessibility | Real `<button>` elements with labels, `aria-expanded`/`aria-controls`, a `role="dialog"` card labelled by its heading, and focus moved to the close button and back |
+| Without JavaScript | The widget stays hidden. Every other email link on the page still works. |
+
+To change the delay, edit `AUTO_OPEN_DELAY` in `assets/js/main.js`. To turn off
+auto-opening completely, delete the "Gentle, delayed invitation" block in the same file.
 
 ---
 
@@ -213,9 +239,10 @@ I audited the shipped files (`index.html`, `404.html`, `assets/**`, `robots.txt`
 - Frameworks, libraries, or `import`/`require`
 - PHP or any server-side code
 
-The only scripts are `assets/js/main.js` (about 4 KB, no dependencies) and the JSON-LD
-data block. With JavaScript disabled, all content, navigation and email links still
-work. Only the mobile menu toggle, scroll reveal and sticky mobile CTA depend on it.
+The only scripts are `assets/js/main.js` (about 6 KB, no dependencies) and the JSON-LD
+data block. With JavaScript disabled, all content and email links still
+work. Only the header scroll state, mobile menu toggle, scroll reveal and the floating
+exhibition popup depend on it.
 
 What the redesign removed from the previous build: two enquiry/booking forms, a POST
 to a third-party leads API, a Supabase-hosted logo, Google Fonts, and the

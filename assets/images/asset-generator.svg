@@ -1,68 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 700" role="img" aria-labelledby="t">
   <title id="t">Technical illustration of an industrial generator set</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0d3160"/>
-      <stop offset="1" stop-color="#06192f"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a6b"/>
+      <stop offset=".55" stop-color="#0a2649"/>
+      <stop offset="1" stop-color="#06182f"/>
     </linearGradient>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity=".05"/>
+    <radialGradient id="glow" cx=".5" cy=".42" r=".6">
+      <stop offset="0" stop-color="#e66b00" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#e66b00" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".05"/>
     </pattern>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a4d7a"/>
-      <stop offset="1" stop-color="#15304f"/>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f6aa0"/>
+      <stop offset="1" stop-color="#1b3a62"/>
     </linearGradient>
-    <linearGradient id="drum" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3b6497"/>
-      <stop offset=".5" stop-color="#1f3e66"/>
-      <stop offset="1" stop-color="#132a47"/>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#14304f"/>
+      <stop offset="1" stop-color="#21446f"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c5486"/>
+      <stop offset="1" stop-color="#173459"/>
     </linearGradient>
   </defs>
-  <rect width="720" height="540" fill="url(#bg)"/>
-  <rect width="720" height="540" fill="url(#grid)"/>
-  <ellipse cx="360" cy="430" rx="300" ry="26" fill="#000" opacity=".35"/>
-  <g stroke="#9fc0e8" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round">
+  <rect width="560" height="700" fill="url(#bg)"/>
+  <rect width="560" height="700" fill="url(#grid)"/>
+  <rect width="560" height="700" fill="url(#glow)"/>
+
+  <!-- floor -->
+  <path d="M0 520 L560 470 L560 700 L0 700 Z" fill="#06182f" opacity=".7"/>
+  <ellipse cx="290" cy="520" rx="240" ry="34" fill="#000" opacity=".45"/>
+
+  <!-- enclosure, isometric -->
+  <g stroke="#9fc0e8" stroke-opacity=".35" stroke-width="1.5" stroke-linejoin="round">
+    <!-- top -->
+    <path d="M70 300 L330 250 L500 300 L240 352 Z" fill="url(#hood)"/>
+    <!-- left / front face -->
+    <path d="M70 300 L240 352 L240 520 L70 470 Z" fill="url(#side)"/>
+    <!-- right face -->
+    <path d="M240 352 L500 300 L500 466 L240 520 Z" fill="url(#front)"/>
     <!-- skid -->
-    <rect x="90" y="388" width="540" height="34" rx="3" fill="#14304f"/>
-    <path d="M110 405h500" stroke-dasharray="6 10"/>
-    <!-- radiator -->
-    <rect x="110" y="196" width="92" height="192" rx="4" fill="url(#body)"/>
-    <g stroke-opacity=".35">
-      <path d="M122 214h68M122 230h68M122 246h68M122 262h68M122 278h68M122 294h68M122 310h68M122 326h68M122 342h68M122 358h68"/>
-    </g>
-    <!-- engine block -->
-    <rect x="202" y="222" width="232" height="166" rx="6" fill="url(#body)"/>
-    <rect x="224" y="196" width="188" height="30" rx="4" fill="#1c3a60"/>
-    <g fill="#1a385d">
-      <rect x="236" y="246" width="34" height="56" rx="3"/>
-      <rect x="282" y="246" width="34" height="56" rx="3"/>
-      <rect x="328" y="246" width="34" height="56" rx="3"/>
-      <rect x="374" y="246" width="34" height="56" rx="3"/>
-    </g>
-    <path d="M224 326h188M224 346h188" stroke-opacity=".35"/>
-    <!-- exhaust -->
-    <path d="M300 196v-52h44v-26" fill="none" stroke-width="10" stroke="#2d5585" stroke-opacity="1" stroke-linecap="round"/>
-    <!-- alternator -->
-    <rect x="434" y="232" width="156" height="156" rx="10" fill="url(#drum)"/>
-    <g stroke-opacity=".4">
-      <path d="M452 250v120M472 250v120M492 250v120M512 250v120M532 250v120M552 250v120M572 250v120"/>
-    </g>
-    <circle cx="590" cy="310" r="38" fill="#163356"/>
-    <circle cx="590" cy="310" r="14" fill="#0b2140"/>
-    <!-- control box -->
-    <rect x="470" y="150" width="100" height="72" rx="4" fill="#13304f"/>
-    <rect x="482" y="162" width="52" height="30" rx="2" fill="#0a1d36"/>
-    <circle cx="552" cy="170" r="5" fill="#E66B00" stroke="none"/>
-    <circle cx="552" cy="188" r="5" fill="#5fd38a" stroke="none"/>
-    <path d="M520 222v10" />
+    <path d="M60 470 L240 524 L240 540 L60 486 Z" fill="#0d2340"/>
+    <path d="M240 524 L510 468 L510 484 L240 540 Z" fill="#102a4b"/>
   </g>
-  <!-- signal trace -->
-  <path d="M40 120 C 90 120, 100 80, 140 80 S 190 160, 230 160 S 280 90, 320 90 S 370 140, 410 140 S 460 100, 500 100 S 560 130, 680 120"
-        fill="none" stroke="#E66B00" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-  <circle cx="500" cy="100" r="6" fill="#E66B00"/>
-  <circle cx="500" cy="100" r="14" fill="none" stroke="#E66B00" stroke-opacity=".4" stroke-width="2"/>
-  <g font-family="Inter, Arial, sans-serif" font-size="13" fill="#9fc0e8" fill-opacity=".8" letter-spacing="1.5">
-    <text x="40" y="490">GEN-SET · STATOR CURRENT SIGNATURE</text>
-    <text x="680" y="490" text-anchor="end">AC · 3φ</text>
+
+  <!-- louvres on right face -->
+  <g stroke="#cfe0f5" stroke-opacity=".28" stroke-width="3" stroke-linecap="round">
+    <path d="M272 384 L352 368"/><path d="M272 400 L352 384"/><path d="M272 416 L352 400"/>
+    <path d="M272 432 L352 416"/><path d="M272 448 L352 432"/><path d="M272 464 L352 448"/>
+    <path d="M272 480 L352 464"/>
+  </g>
+  <!-- doors -->
+  <g fill="none" stroke="#cfe0f5" stroke-opacity=".3" stroke-width="1.5">
+    <path d="M372 362 L466 343 L466 452 L372 472 Z"/>
+    <path d="M419 352 L419 462"/>
+  </g>
+  <circle cx="410" cy="410" r="3" fill="#cfe0f5" fill-opacity=".6"/>
+  <circle cx="428" cy="406" r="3" fill="#cfe0f5" fill-opacity=".6"/>
+
+  <!-- radiator grille on left face -->
+  <g stroke="#cfe0f5" stroke-opacity=".22" stroke-width="2">
+    <path d="M92 330 L218 368"/><path d="M92 346 L218 384"/><path d="M92 362 L218 400"/>
+    <path d="M92 378 L218 416"/><path d="M92 394 L218 432"/><path d="M92 410 L218 448"/>
+    <path d="M92 426 L218 464"/><path d="M92 442 L218 480"/>
+  </g>
+
+  <!-- control panel -->
+  <path d="M300 372 L300 340" stroke="#9fc0e8" stroke-opacity=".4" stroke-width="2"/>
+  <rect x="440" y="226" width="1" height="1" fill="none"/>
+
+  <!-- exhaust stack -->
+  <path d="M380 278 L380 200" stroke="#2f5a8c" stroke-width="16" stroke-linecap="round"/>
+  <path d="M380 200 L380 188" stroke="#4c78ad" stroke-width="20" stroke-linecap="round"/>
+
+  <!-- status display on right face -->
+  <path d="M480 318 L500 314 L500 344 L480 348 Z" fill="#0a1d36"/>
+  <circle cx="490" cy="326" r="3.5" fill="#48d597"/>
+  <circle cx="490" cy="338" r="3.5" fill="#e66b00"/>
+
+  <!-- signal trace leaving the generator -->
+  <path d="M500 420 C 530 420, 540 380, 560 380" fill="none" stroke="#e66b00" stroke-width="2.5" opacity=".8"/>
+  <path d="M20 160 C 60 160, 70 120, 110 120 S 160 200, 200 200 S 250 130, 290 130 S 340 180, 380 180" fill="none" stroke="#e66b00" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <path d="M20 160 C 60 160, 70 200, 110 200 S 160 120, 200 120 S 250 190, 290 190 S 340 140, 380 140" fill="none" stroke="#5aa9ff" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+  <circle cx="380" cy="180" r="6" fill="#e66b00"/>
+  <circle cx="380" cy="180" r="14" fill="none" stroke="#e66b00" stroke-opacity=".4" stroke-width="2"/>
+
+  <g font-family="Inter, Arial, sans-serif" font-size="13" fill="#9fc0e8" fill-opacity=".7" letter-spacing="1.5">
+    <text x="28" y="84">GEN-SET · ELECTRICAL SIGNATURE</text>
+    <text x="28" y="104" fill-opacity=".45">3φ · 50 Hz</text>
   </g>
 </svg>
