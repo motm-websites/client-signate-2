@@ -35,28 +35,23 @@ variables. You can copy the folder as-is into an S3 bucket.
         ├── hero-control-room-800.jpg        Hero, tablet
         ├── hero-control-room-mobile.jpg     Hero, mobile portrait crop
         ├── og-signate-dahej-expo-2026.jpg   1200 × 630 social sharing image
-        ├── signate-panel-monitoring.jpg     "Meet SignaTE" image
-        ├── asset-pump.jpg                   Asset card – Pumps (560 × 700)
-        ├── asset-motor.jpg                  Asset card – Motors (560 × 700)
-        ├── asset-generator.svg              Asset card – Generators (illustration, 560 × 700)
-        ├── asset-transformer.jpg            Asset card – Transformers (560 × 700, CC0 photo)
+        ├── SignaTE.webp                     "What Is SignaTE?" image (1448 × 1086)
+        ├── Pumps.webp                       Asset card – Pumps (1199 × 1312)
+        ├── Motors.webp                      Asset card – Motors (1199 × 1312)
+        ├── Generators.webp                  Asset card – Generators (1199 × 1312)
+        ├── Transformers.webp                Asset card – Transformers (1199 × 1312)
         ├── engineering-team.jpg             Tata Elxsi section
         └── pump-station.jpg                 Expo invitation background
 ```
 
-Total size is about 1.2 MB. HTML, CSS and JS together are about 90 KB uncompressed.
+Total size is about 1.9 MB. HTML, CSS and JS together are about 90 KB uncompressed.
 
 ### Image notes
-- **Generators:** I could not find a suitable licence-free generator photograph,
-  so this card uses a technical SVG illustration styled to match the photo cards.
-  To swap in a photo, add a 560 × 700 JPG (4:5) and change the `src` in the
-  **Assets Monitored** section of `index.html`.
-- **Transformers:** a cropped copy of "High-voltage transformer 750 kV" from Wikimedia
-  Commons, released under **CC0 1.0** (public domain dedication, no attribution
-  required). Source:
-  https://commons.wikimedia.org/wiki/File:High-voltage_transformer_750_kV_Трансформатор_750_кВ.jpg
-  The file is stored locally; the page does not load it from Wikimedia.
-- **Pumps and Motors:** crops of the existing pump-room photograph from the previous site.
+- **"What Is SignaTE?" and asset cards:** supplied WebP images (`SignaTE.webp`,
+  `Pumps.webp`, `Motors.webp`, `Generators.webp`, `Transformers.webp`). Asset photos
+  are shown at their native 1199 × 1312 ratio above the card text, so no equipment is
+  cropped on desktop or tablet; on phones they use a near-square crop (about 8% trimmed
+  top and bottom). To replace one, keep the same file name and ratio.
 - The logo is the supplied file, cropped only to remove surrounding whitespace. Its
   background is white, so the page always shows it on a white surface (the header,
   and a white plate in the footer).
@@ -99,6 +94,12 @@ aws s3 sync ./assets "$BUCKET/assets" --delete \
 # Fonts: make sure the content type is correct
 aws s3 cp ./assets/fonts "$BUCKET/assets/fonts" --recursive \
   --content-type "font/woff2" --cache-control "public, max-age=31536000, immutable" \
+  --metadata-directive REPLACE
+
+# WebP images: set the content type explicitly (some AWS CLI setups default to binary/octet-stream)
+aws s3 cp ./assets/images "$BUCKET/assets/images" --recursive \
+  --exclude "*" --include "*.webp" \
+  --content-type "image/webp" --cache-control "public, max-age=604800" \
   --metadata-directive REPLACE
 
 # Root files: short cache so content edits show quickly
