@@ -1,0 +1,253 @@
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: transparent;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+    #nav.scrolled {
+      background: color-mix(in srgb, var(--brand-bg, #ffffff) 97%, transparent);
+      box-shadow: 0 1px 0 color-mix(in srgb, var(--brand-fg, #111111) 8%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    #nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    #nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: var(--brand-fg, #111111);
+      font-family: var(--font-display, 'Poppins', system-ui, sans-serif);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+    #nav-logo [data-lpb-logo] {
+      display: block;
+    }
+    #nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    #nav-links a {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    #nav-links a:hover {
+      color: var(--brand-accent, #e66b00);
+      background: color-mix(in srgb, var(--brand-accent, #e66b00) 8%, transparent);
+    }
+    #nav-links a.nav-cta {
+      background: var(--brand-accent, #e66b00);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    #nav-links a.nav-cta:hover {
+      background: var(--brand-accent-2, #09264a);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    #nav-links a.nav-current {
+      color: var(--brand-accent, #e66b00);
+      font-weight: 600;
+    }
+    #nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    #nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    #nav-hamburger[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav-hamburger[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+    #nav-hamburger[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    #nav-mobile {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: color-mix(in srgb, var(--brand-bg, #ffffff) 98%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid color-mix(in srgb, var(--brand-fg, #111111) 8%, transparent);
+      padding: 1rem 2rem 1.5rem;
+      list-style: none;
+      margin: 0;
+      flex-direction: column;
+      gap: 0.25rem;
+      box-shadow: 0 8px 32px color-mix(in srgb, var(--brand-fg, #111111) 10%, transparent);
+    }
+    #nav-mobile.open {
+      display: flex;
+    }
+    #nav-mobile a {
+      display: block;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    #nav-mobile a:hover {
+      color: var(--brand-accent, #e66b00);
+      background: color-mix(in srgb, var(--brand-accent, #e66b00) 8%, transparent);
+    }
+    #nav-mobile a.nav-cta {
+      background: var(--brand-accent, #e66b00);
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    #nav-mobile a.nav-cta:hover {
+      background: var(--brand-accent-2, #09264a);
+      color: #fff;
+    }
+    @media (max-width: 720px) {
+      #nav-links {
+        display: none;
+      }
+      #nav-hamburger {
+        display: flex;
+      }
+      #nav-inner {
+        padding: 0 1.25rem;
+      }
+    }
+  </style>
+
+  <div id="nav-inner">
+    <a id="nav-logo" href="/">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate-2.png" alt="SignaTE logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+    </a>
+
+    <ul id="nav-links" role="list">
+      <li><a href="#meet-us-at-expo">Find Us</a></li>
+      <li><a href="#booking-form" class="nav-cta">Book / Enquire</a></li>
+    </ul>
+
+    <button id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <ul id="nav-mobile" role="list" aria-label="Mobile navigation">
+    <li><a href="#meet-us-at-expo">Find Us</a></li>
+    <li><a href="#booking-form" class="nav-cta">Book / Enquire</a></li>
+  </ul>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      var hamburger = document.getElementById('nav-hamburger');
+      var mobileMenu = document.getElementById('nav-mobile');
+
+      // Scroll state
+      function updateScrolled() {
+        if (window.scrollY > 24) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateScrolled, { passive: true });
+      updateScrolled();
+
+      // Hamburger toggle
+      if (hamburger && mobileMenu) {
+        hamburger.addEventListener('click', function () {
+          var isOpen = mobileMenu.classList.toggle('open');
+          hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        });
+
+        // Close on link click
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Open menu');
+          });
+        });
+
+        // Close on outside click
+        document.addEventListener('click', function (e) {
+          if (!nav.contains(e.target)) {
+            mobileMenu.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Open menu');
+          }
+        });
+      }
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('#nav a[href^="#"], #nav-mobile a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var target = document.querySelector(link.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            var offset = 80;
+            var top = target.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+</nav>
